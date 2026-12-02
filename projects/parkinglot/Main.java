@@ -12,17 +12,17 @@ public class Main {
     public static void main(String[] args) {
         ParkingLot lot = new ParkingLot(1, PricingStrategyEnum.TIME_BASED);
         ParkingFloor floor1 = new ParkingFloor(1);
-        floor1.addParkingSpot(new ParkingSpot(1, VehicleTypeEnum.CAR));
-        floor1.addParkingSpot(new ParkingSpot(2, VehicleTypeEnum.AUTO));
-        floor1.addParkingSpot(new ParkingSpot(3, VehicleTypeEnum.BIKE));
-        floor1.addParkingSpot(new ParkingSpot(4, VehicleTypeEnum.TRUCK));
+        floor1.addParkingSpot(new ParkingSpot(1, VehicleTypeEnum.CAR, floor1));
+        floor1.addParkingSpot(new ParkingSpot(2, VehicleTypeEnum.AUTO, floor1));
+        floor1.addParkingSpot(new ParkingSpot(3, VehicleTypeEnum.BIKE, floor1));
+        floor1.addParkingSpot(new ParkingSpot(4, VehicleTypeEnum.TRUCK, floor1));
 
 
         ParkingFloor floor2 = new ParkingFloor(2);
-        floor2.addParkingSpot(new ParkingSpot(5, VehicleTypeEnum.CAR));
-        floor2.addParkingSpot(new ParkingSpot(6, VehicleTypeEnum.AUTO));
-        floor2.addParkingSpot(new ParkingSpot(7, VehicleTypeEnum.BIKE));
-        floor2.addParkingSpot(new ParkingSpot(8, VehicleTypeEnum.TRUCK));
+        floor2.addParkingSpot(new ParkingSpot(5, VehicleTypeEnum.CAR, floor2));
+        floor2.addParkingSpot(new ParkingSpot(6, VehicleTypeEnum.AUTO, floor2));
+        floor2.addParkingSpot(new ParkingSpot(7, VehicleTypeEnum.BIKE, floor2));
+        floor2.addParkingSpot(new ParkingSpot(8, VehicleTypeEnum.TRUCK, floor2));
         
         lot.addParkingFloor(floor1);
         lot.addParkingFloor(floor2);

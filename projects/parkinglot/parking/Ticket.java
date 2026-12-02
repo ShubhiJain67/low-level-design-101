@@ -10,15 +10,13 @@ import projects.parkinglot.payment.PaymentStatusEnum;
 public class Ticket {
     private final VehicleTypeEnum type;
     private final ParkingSpot spot;
-    private final ParkingFloor floor;
     private final LocalDateTime time;
     private final AtomicReference<PaymentStatusEnum> paymentStatus;
 
-    public Ticket(VehicleTypeEnum type, ParkingSpot spot, ParkingFloor floor) {
+    public Ticket(VehicleTypeEnum type, ParkingSpot spot) {
         this.type = type;
         this.spot = spot;
         this.time = LocalDateTime.now();
-        this.floor = floor;
         this.paymentStatus = new AtomicReference<>(PaymentStatusEnum.PENDING);
     }
 
@@ -31,7 +29,7 @@ public class Ticket {
     }
 
     public ParkingFloor getFloor() {
-        return this.floor;
+        return this.spot.getFloor();
     }
 
     public LocalDateTime getTime() {
@@ -53,6 +51,6 @@ public class Ticket {
 
     @Override
     public String toString() {
-        return "Ticket{" + "type=" + type + ", spot=" + spot.getId() + ", floor=" + floor.getId() + '}';
+        return "Ticket{" + "type=" + type + ", spot=" + spot.getId() + ", floor=" + this.getFloor().getId() + '}';
     }
 }

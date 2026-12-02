@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import projects.parkinglot.parking.Ticket;
 
-public class PricingProcessor {
+public final class PricingProcessor {
     private final Map<PricingStrategyEnum, IPricingStrategy> objects = new HashMap<>();
     
     private static class PricingProcessorHolder {

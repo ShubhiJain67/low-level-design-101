@@ -37,7 +37,7 @@ public class ParkingLot {
                 if(spot == null) {
                     continue;
                 }
-                return new Ticket(vehicleType, spot, floor);
+                return new Ticket(vehicleType, spot);
             }
         }
         return null;
